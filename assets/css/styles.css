@@ -173,6 +173,7 @@ p{max-width:62ch}
 .nav a:hover::after,.nav a[aria-current="page"]::after{width:100%}
 .nav a[aria-current="page"]{color:var(--navy)}
 .header__cta{display:flex;align-items:center;gap:1.1rem}
+.nav .btn{display:none}
 
 .burger{
   display:none;width:44px;height:44px;border:1px solid var(--line);
@@ -306,14 +307,15 @@ body.menu-open .burger span::after{top:0;transform:rotate(-45deg)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,74px);align-items:center}
 .split--rev .split__media{order:2}
 .split__media{position:relative}
-.split__media img{width:100%;aspect-ratio:4/3.2;object-fit:cover;border-radius:var(--r)}
+.split__media img{position:relative;z-index:1;width:100%;aspect-ratio:4/3.2;object-fit:cover;border-radius:var(--r)}
 .split__media::before{
   content:"";position:absolute;inset:auto auto -18px -18px;
   width:46%;height:52%;background-image:var(--grid-light);
-  border-left:3px solid var(--amber);z-index:-1;
+  border-left:3px solid var(--amber);z-index:0;
 }
+.section--navy .split__media::before{background-image:var(--grid-dark)}
 .split__badge{
-  position:absolute;right:-14px;bottom:26px;
+  position:absolute;z-index:2;right:-14px;bottom:26px;
   background:var(--navy);color:#fff;padding:1.15rem 1.5rem;border-radius:var(--r);
   box-shadow:var(--shadow-lg);max-width:190px;
 }
@@ -482,7 +484,7 @@ body.menu-open .burger span::after{top:0;transform:rotate(-45deg)}
   body.menu-open .nav{transform:none}
   .nav a{padding:1.05rem 0;border-bottom:1px solid var(--line);font-size:.86rem}
   .nav a::after{display:none}
-  .nav .btn{margin-top:1.3rem;justify-content:center}
+  .nav .btn{display:inline-flex;margin-top:1.3rem;justify-content:center}
   .g3,.g2{grid-template-columns:1fr}
   .svc--wide{grid-column:span 1}
   .split{grid-template-columns:1fr}
@@ -498,6 +500,8 @@ body.menu-open .burger span::after{top:0;transform:rotate(-45deg)}
   .stat{border-right:0;border-bottom:1px solid var(--line)}
   .field--row{grid-template-columns:1fr}
   .topbar__meta .topbar__hide{display:none}
+  .topbar__tag{display:none}
+  .topbar__in{justify-content:center}
   .hero__actions .btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){

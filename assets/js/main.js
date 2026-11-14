@@ -67,6 +67,7 @@
         var el = entry.target;
         var target = parseInt(el.getAttribute("data-count"), 10);
         var started = null;
+        el.textContent = "0";
 
         var step = function (now) {
           if (!started) started = now;

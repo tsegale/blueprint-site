@@ -113,4 +113,51 @@
   /* Current year ---------------------------------------------------------- */
   var year = document.querySelectorAll("[data-year]");
   year.forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* Interactive depth: subtle 3D card tilt & hero parallax ---------------- */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (!reduceMotion && canHover) {
+    var tiltCards = document.querySelectorAll(".svc, .card, .ind");
+    tiltCards.forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var rect = card.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        var px = x / rect.width - 0.5;
+        var py = y / rect.height - 0.5;
+        var maxDeg = card.classList.contains("svc--wide") ? 1.8 : 2.8;
+        card.style.setProperty("--rx", (-py * maxDeg).toFixed(2) + "deg");
+        card.style.setProperty("--ry", (px * maxDeg).toFixed(2) + "deg");
+        card.style.setProperty("--mx", Math.round(x) + "px");
+        card.style.setProperty("--my", Math.round(y) + "px");
+      });
+
+      card.addEventListener("pointerleave", function () {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+
+  if (!reduceMotion) {
+    var bgLayer = document.querySelector(".hero__bg, .phead__bg");
+    if (bgLayer) {
+      var ticking = false;
+      var updateParallax = function () {
+        var y = window.scrollY;
+        if (y < 900) {
+          bgLayer.style.transform = "translate3d(0, " + (y * 0.22).toFixed(1) + "px, 0)";
+        }
+        ticking = false;
+      };
+      window.addEventListener("scroll", function () {
+        if (!ticking) {
+          window.requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+  }
 })();
